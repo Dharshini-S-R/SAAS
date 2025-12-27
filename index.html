@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaSPro Dark Red Landing Page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+
+<!-- GSAP for Scroll Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- AOS (Animate On Scroll) -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Vanilla Tilt for card tilt effect -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+
+<style>
+  #three-container { width: 100%; height: 450px; }
+</style>
+</head>
+<body class="bg-black text-gray-200 font-sans">
+
+<!-- Header -->
+<header class="bg-gray-900 shadow-md fixed top-0 left-0 w-full z-30">
+  <div class="container mx-auto flex justify-between items-center p-4">
+    <div class="text-2xl font-bold text-red-600">SaaSPro</div>
+    <nav class="space-x-6 text-sm font-medium">
+      <a href="#features" class="hover:text-red-600">Features</a>
+      <a href="#pricing" class="hover:text-red-600">Pricing</a>
+      <a href="#testimonials" class="hover:text-red-600">Testimonials</a>
+      <a href="#contact" class="bg-red-600 text-black px-4 py-2 rounded hover:bg-red-700">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="pt-28 bg-gray-900">
+  <div class="container mx-auto grid md:grid-cols-2 gap-8 items-center py-16 px-6">
+    <!-- Hero Text -->
+    <div data-aos="fade-right">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-red-500">Simplify Your Workflow with SaaSPro</h1>
+      <p class="text-lg text-gray-300 mb-6">Clear, intuitive design with compelling visuals and strategic CTAs built to convert. Experience functionality & speed across all devices.</p>
+      <a href="#contact" class="bg-red-600 text-black px-6 py-3 rounded-lg hover:bg-red-700 transition">Start Free Trial</a>
+    </div>
+    <!-- 3D Canvas -->
+    <div id="three-container" class="rounded-lg shadow-xl" data-aos="fade-left"></div>
+  </div>
+</section>
+
+
+
+<!-- Features Section -->
+<section id="features" class="py-20 bg-gray-900">
+  <div class="container mx-auto text-center px-6">
+    <h2 class="text-3xl font-bold mb-12 text-red-500" data-aos="fade-up">Powerful Features</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-gray-800 p-6 rounded-lg shadow hover:shadow-red-600 transition" data-tilt data-tilt-max="15">
+        <h3 class="font-semibold text-xl mb-2 text-red-400">Intuitive UI</h3>
+        <p class="text-gray-300">Easy, clear designs help users take action faster with less friction.</p>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-lg shadow hover:shadow-red-600 transition" data-tilt data-tilt-max="15">
+        <h3 class="font-semibold text-xl mb-2 text-red-400">Fast & Responsive</h3>
+        <p class="text-gray-300">Optimized experience, quick load times, and responsive layouts for all screens.</p>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-lg shadow hover:shadow-red-600 transition" data-tilt data-tilt-max="15">
+        <h3 class="font-semibold text-xl mb-2 text-red-400">Scalable & Secure</h3>
+        <p class="text-gray-300">Built with future growth and reliability in mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-10 text-red-500" data-aos="fade-up">Pricing Plans</h2>
+    
+    <!-- Toggle -->
+    <div class="mb-10 flex justify-center items-center space-x-4" data-aos="fade-up">
+      <span class="font-medium text-gray-300">Monthly</span>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" value="" class="sr-only peer" id="pricingToggle">
+        <div class="w-14 h-7 bg-gray-700 rounded-full peer peer-checked:bg-red-600 transition"></div>
+        <span class="absolute left-1 top-1 w-5 h-5 bg-gray-200 rounded-full peer-checked:translate-x-7 transition"></span>
+      </label>
+      <span class="font-medium text-gray-300">Yearly</span>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="pricingCards">
+      <div class="bg-gray-800 rounded shadow p-6" data-aos="fade-up" data-monthly="$19/mo" data-yearly="$199/yr">
+        <h3 class="text-xl font-semibold mb-4 text-red-400">Basic</h3>
+        <p class="text-3xl font-bold mb-4 text-red-500">$19<span class="text-base font-normal">/mo</span></p>
+        <ul class="text-gray-300 mb-6 space-y-2">
+          <li>✅ 5 Projects</li>
+          <li>✅ Basic Analytics</li>
+          <li>✅ Email Support</li>
+        </ul>
+        <a href="#contact" class="bg-red-600 text-black px-6 py-2 rounded hover:bg-red-700 transition">Get Started</a>
+      </div>
+      <div class="bg-red-700 rounded shadow p-6 text-white" data-aos="fade-up" data-monthly="$49/mo" data-yearly="$499/yr">
+        <h3 class="text-xl font-semibold mb-4 text-white">Pro</h3>
+        <p class="text-3xl font-bold mb-4 text-white">$49<span class="text-base font-normal">/mo</span></p>
+        <ul class="mb-6 space-y-2">
+          <li>✅ 20 Projects</li>
+          <li>✅ Advanced Analytics</li>
+          <li>✅ Priority Support</li>
+        </ul>
+        <a href="#contact" class="bg-black text-red-400 px-6 py-2 rounded hover:bg-gray-800 transition">Get Started</a>
+      </div>
+      <div class="bg-gray-800 rounded shadow p-6" data-aos="fade-up" data-monthly="$99/mo" data-yearly="$999/yr">
+        <h3 class="text-xl font-semibold mb-4 text-red-400">Enterprise</h3>
+        <p class="text-3xl font-bold mb-4 text-red-500">$99<span class="text-base font-normal">/mo</span></p>
+        <ul class="text-gray-300 mb-6 space-y-2">
+          <li>✅ Unlimited Projects</li>
+          <li>✅ Full Analytics</li>
+          <li>✅ 24/7 Support</li>
+        </ul>
+        <a href="#contact" class="bg-red-600 text-black px-6 py-2 rounded hover:bg-red-700 transition">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-20 bg-gray-900 text-gray-200">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-red-500 text-center mb-12">How It Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="relative bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400 mb-3">1. Sign Up</h3>
+        <p class="text-gray-300">Create your account in seconds and get instant access to your dashboard.</p>
+      </div>
+      <div class="relative bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400 mb-3">2. Configure Settings</h3>
+        <p class="text-gray-300">Customize your preferences and integrate tools that matter most to your workflow.</p>
+      </div>
+      <div class="relative bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400 mb-3">3. Track Metrics</h3>
+        <p class="text-gray-300">View your growth data and performance insights in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- FAQs Section -->
+<section id="faqs" class="py-20 bg-gray-900 text-gray-200">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-red-500 text-center mb-12">Frequently Asked Questions</h2>
+    <div class="space-y-6">
+      <div class="bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400">What is SaaSPro?</h3>
+        <p class="mt-2 text-gray-300">SaaSPro is a scalable SaaS platform designed to give you real-time analytics and workflow automation.</p>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400">How does billing work?</h3>
+        <p class="mt-2 text-gray-300">You can switch between monthly and yearly billing easily using our pricing toggle.</p>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-6 shadow-lg hover:shadow-red-600 transition outline-red-600 outline outline-2">
+        <h3 class="text-xl font-semibold text-red-400">Is support included?</h3>
+        <p class="mt-2 text-gray-300">Yes — all plans include email support, and higher tiers include priority and 24/7 support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-8">
+  <div class="container mx-auto text-center text-sm text-gray-400">
+    © 2025 SaaSPro. All rights reserved.
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 1000, once: true });
+
+  // Initialize Vanilla Tilt
+  VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+    max: 15,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.3
+  });
+
+  // Pricing Toggle
+  const toggle = document.getElementById('pricingToggle');
+  const cards = document.querySelectorAll('#pricingCards > div');
+  toggle.addEventListener('change', () => {
+    const yearly = toggle.checked;
+    cards.forEach(card => {
+      const priceElem = card.querySelector('p');
+      const monthly = card.dataset.monthly;
+      const annual = card.dataset.yearly;
+      priceElem.innerHTML = yearly ? annual : monthly;
+    });
+  });
+</script>
+</body>
+</html>
